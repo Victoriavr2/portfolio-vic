@@ -399,3 +399,49 @@ body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
     margin-bottom: -10.5rem;    /* quanto a caixa "desce": 6rem de respiro + 4,5rem dentro da Formação */
   }
 }
+
+/* ===== AJUSTES 3 ===== */
+
+/* 1. "+ sobre mim" com contorno vazado (como no PDF) */
+.sobre__mais {
+  font-size: 3.2rem;
+  color: var(--verde);                 /* miolo igual ao fundo */
+  -webkit-text-stroke: 6px var(--creme);
+  paint-order: stroke fill;            /* contorno por fora do miolo */
+}
+.sobre__mais svg { width: 52px; height: 52px; overflow: visible; }
+.sobre__mais svg path {
+  stroke: var(--verde);
+  stroke-width: 2.4;
+}
+.sobre__mais svg {
+  filter:
+    drop-shadow(1.6px 0 0 var(--creme))
+    drop-shadow(-1.6px 0 0 var(--creme))
+    drop-shadow(0 1.6px 0 var(--creme))
+    drop-shadow(0 -1.6px 0 var(--creme));
+}
+
+/* 2. Papel da foto descendo até a caixa de contato */
+.sobre__foto::before { bottom: -1rem; }
+
+/* 4. Selo "20 de setembro 2005" maior */
+.selo {
+  font-size: 1.9rem;
+  padding: .5rem 1.5rem;
+  left: -3.5rem;
+  bottom: 2.6rem;
+}
+
+/* 5. Ícones de contato maiores */
+.contato .icone { font-size: 1.9rem; }
+.contato li { gap: .7rem; }
+
+/* 3. Caixa de contato até a borda direita da página (só em telas grandes) */
+@media (min-width: 821px) {
+  .contato {
+    margin-right: calc(-1 * clamp(1.2rem, 5vw, 4rem));
+    width: calc(min(100%, 420px) + clamp(1.2rem, 5vw, 4rem));
+    padding-right: calc(1.6rem + clamp(1.2rem, 5vw, 4rem));
+  }
+}
