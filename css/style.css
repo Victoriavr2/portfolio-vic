@@ -445,3 +445,7 @@ body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
     padding-right: calc(1.6rem + clamp(1.2rem, 5vw, 4rem));
   }
 }
+
+/* Papel termina na base da foto e a caixa de contato fica por cima */
+.sobre__foto::before { bottom: 0; }
+.contato { position: relative; z-index: 2; }
