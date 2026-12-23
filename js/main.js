@@ -111,3 +111,21 @@
     lista.forEach((v, i) => grade.appendChild(criarCard(v, i)));
   }
 })();
+
+// Estrelinhas: surgem quando aparecem na tela
+(function () {
+  const itens = document.querySelectorAll(".faisca");
+  if (!("IntersectionObserver" in window)) {
+    itens.forEach((e) => e.classList.add("visivel"));
+    return;
+  }
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visivel");
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  itens.forEach((e) => obs.observe(e));
+})();
