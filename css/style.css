@@ -59,7 +59,7 @@ ul, ol { list-style: none; }
   font-weight: 400;
   color: var(--oliva);
   font-size: clamp(4rem, 15vw, 16rem);   /* era 17vw: um pouco menor para sobrar espaço entre as letras */
-  z-index: 1;                            /* abaixo da foto */
+  z-index: 2;                            /* abaixo da foto */
   pointer-events: none;
 }
 .capa__titulo span {
@@ -96,11 +96,11 @@ ul, ol { list-style: none; }
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  height: 95%;          /* era 88% */
+  height: 95%;
   width: auto;
   max-width: none;
-  z-index: 2;           /* na frente da escrita */
-  opacity: .63;         /* 63% de opacidade */
+  z-index: 1;           /* atrás da escrita */
+  opacity: 1;           /* 100% */
   filter: contrast(1.02);
 }
 
