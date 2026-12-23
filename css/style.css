@@ -28,6 +28,26 @@ ul, ol { list-style: none; }
 .estrela { font-style: normal; margin-right: .3em; }
 
 /* ===== Capa ===== */
+.capa {
+  position: relative;
+  background: var(--papel) url("../assets/papel.jpg") center / cover;
+  color: var(--verde);
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.capa__topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem clamp(1rem, 3vw, 2.5rem);
+  font-style: italic;
+  font-size: 1.4rem;
+  position: relative;
+  z-index: 3;
+}
 .capa__titulo {
   position: absolute;
   inset: 0;
