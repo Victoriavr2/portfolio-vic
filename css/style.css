@@ -336,3 +336,66 @@ ul, ol { list-style: none; }
   .card, .sobre__mais svg { transition: none; }
   .capa__titulo span { animation: none; opacity: 1; }
 }
+
+/* ===== AJUSTES: aba Sobre mim / Formação ===== */
+
+/* 1. Textos maiores */
+body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
+.capa__topo { font-size: 1.7rem; }
+.titulo-grande { font-size: clamp(2.8rem, 6vw, 5rem); }
+.sobre__texto p { max-width: 40ch; }
+.selo { font-size: 1.4rem; }
+.contato { font-size: 1.6rem; }
+.titulo-secao { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+.linha-tempo .ano { font-size: 2.1rem; }
+.linha-tempo .ano small { font-size: 1rem; }
+.linha-tempo strong { font-size: 2rem; }
+.linha-tempo small { font-size: 1.35rem; }
+.desenvolvi { font-size: 2.5rem; }
+.tags li { font-size: 1.45rem; }
+.icones li { font-size: 1.3rem; }
+.idiomas strong { font-size: 2.1rem; }
+.card__info h3 { font-size: 1.8rem; }
+.card__info p { font-size: 1.35rem; }
+
+/* 2. Papel atrás da foto */
+.sobre__foto { isolation: isolate; }
+.sobre__foto::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -2.2rem;
+  bottom: 35%;
+  left: 38%;
+  right: calc(-1 * clamp(1.2rem, 5vw, 4rem));   /* vai até a borda da página */
+  background: var(--papel) url("../assets/papel.jpg") center / cover;
+}
+
+/* 3. Ícones pequenos e limpos */
+.contato li { display: flex; align-items: center; gap: .5rem; }
+.contato .contato__sep { justify-content: center; }
+.contato .icone { font-size: 1.35rem; line-height: 1; }
+.contato .rede { margin-right: 0; }
+
+/* 4. "+ sobre mim" colado na Formação */
+.sobre { position: relative; padding-bottom: 6rem; }
+.sobre__mais {
+  position: absolute;
+  left: clamp(1.2rem, 5vw, 4rem);
+  bottom: 0;
+  margin: 0;
+  z-index: 3;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+.sobre__mais svg { width: 44px; height: 44px; margin-bottom: -.2rem; }
+.formacao { margin-top: 0; }
+
+/* 5. Caixa de contato invadindo a Formação (como no PDF) */
+@media (min-width: 1200px) {
+  .sobre__visual {
+    position: relative;
+    z-index: 3;                 /* fica por cima do papel da Formação */
+    margin-bottom: -10.5rem;    /* quanto a caixa "desce": 6rem de respiro + 4,5rem dentro da Formação */
+  }
+}
