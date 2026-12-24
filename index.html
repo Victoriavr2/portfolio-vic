@@ -65,18 +65,53 @@
   <!-- FORMAÇÃO -->
   <section class="formacao" id="formacao">
     <div class="papel">
-      <h2 class="titulo-secao">Formação</h2>
-      <ol class="linha-tempo">
-        <li>
-          <span class="ano"><i class="estrela">✦</i> 2020 - 2022</span>
-          <div><strong>ETEC - Antônio Furlan</strong><small>Ensino médio integrado com o curso técnico em Recursos Humanos.</small></div>
-        </li>
-        <li>
-          <span class="ano"><i class="estrela">✦</i> 2023 - 2027</span>
-          <div><strong>FATEC Carapicuíba</strong><small>Graduação Técnica em Design de Mídias Digitais.</small></div>
-        </li>
-      </ol>
-    </div>
+  <h2 class="titulo-secao">Formação</h2>
+  <p class="formacao__sub">Minha formação! Para saber mais, clique em cima delas.</p>
+
+  <div class="formacao__cards">
+
+    <article class="curso">
+      <button type="button" class="curso__topo" aria-expanded="false" aria-controls="det-etec">
+        <span class="curso__titulo">ETEC - Antônio Furlan</span>
+        <span class="curso__ano">2020 - 2022</span>
+        <span class="curso__resumo">Ensino médio integrado com o curso técnico em Recursos Humanos.</span>
+        <span class="curso__mais"><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>Saiba mais</span>
+      </button>
+      <div class="curso__detalhe" id="det-etec">
+        <div class="curso__detalhe-in">
+          <div class="curso__texto">
+            <p>[Escreva aqui um parágrafo sobre o que você fez neste curso.]</p>
+            <ul>
+              <li>[Algo que você aprendeu ou desenvolveu]</li>
+              <li>[Um projeto ou atividade de destaque]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="curso">
+      <button type="button" class="curso__topo" aria-expanded="false" aria-controls="det-fatec">
+        <span class="curso__titulo">FATEC Carapicuíba</span>
+        <span class="curso__ano">2023 - 2026</span>
+        <span class="curso__resumo">Graduação Técnica em Design de Mídias Digitais.</span>
+        <span class="curso__mais"><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>Saiba mais</span>
+      </button>
+      <div class="curso__detalhe" id="det-fatec">
+        <div class="curso__detalhe-in">
+          <div class="curso__texto">
+            <p>[Escreva aqui um parágrafo sobre o que você fez neste curso.]</p>
+            <ul>
+              <li>[Algo que você aprendeu ou desenvolveu]</li>
+              <li>[Um projeto ou atividade de destaque]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</div>
     
     <!-- Estrelinhas -->
 <svg class="faisca faisca--a" viewBox="0 0 80 80" aria-hidden="true">
