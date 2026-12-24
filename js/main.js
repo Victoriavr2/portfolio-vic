@@ -129,3 +129,34 @@
   }, { threshold: 0.4 });
   itens.forEach((e) => obs.observe(e));
 })();
+
+// Formação: clicar abre o cartão e desfoca o outro
+(function () {
+  const grade = document.querySelector(".formacao__cards");
+  if (!grade) return;
+  const cursos = Array.from(grade.querySelectorAll(".curso"));
+
+  function limpar() {
+    cursos.forEach((c) => {
+      c.classList.remove("ativo");
+      c.querySelector(".curso__topo").setAttribute("aria-expanded", "false");
+      c.querySelector(".curso__detalhe").inert = true;
+    });
+    grade.classList.remove("tem-selecao");
+  }
+
+  function selecionar(alvo) {
+    const eraAtivo = alvo.classList.contains("ativo");
+    limpar();
+    if (eraAtivo) return;
+    alvo.classList.add("ativo");
+    alvo.querySelector(".curso__topo").setAttribute("aria-expanded", "true");
+    alvo.querySelector(".curso__detalhe").inert = false;
+    grade.classList.add("tem-selecao");
+  }
+
+  limpar();
+  cursos.forEach((c) => c.querySelector(".curso__topo").addEventListener("click", () => selecionar(c)));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".curso")) limpar(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") limpar(); });
+})();
