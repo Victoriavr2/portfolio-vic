@@ -635,3 +635,39 @@ body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
     top: calc(-.6rem - 1.1rem);
   }
 }
+
+/* ===== Botão "Assistir vídeos" ===== */
+.videos__acao { text-align: center; margin: 0 0 2rem; }
+
+.btn-videos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  font-family: var(--f-titulo);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--creme);
+  background: var(--verde);              /* normal: cheio */
+  border: 2px solid var(--verde);
+  border-radius: .8rem;                  /* cantos de botão, não de "pílula" */
+  padding: .95rem 2.4rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .25s, color .25s, transform .15s;
+}
+.btn-videos .material-symbols-outlined { font-size: 1.7rem; transition: transform .25s; }
+
+.btn-videos:hover,
+.btn-videos:focus-visible {
+  background: var(--papel);              /* hover: fundo claro com contorno */
+  color: var(--verde);
+  outline: none;
+}
+.btn-videos:focus-visible { outline: 3px solid var(--oliva); outline-offset: 3px; }
+.btn-videos:hover .material-symbols-outlined { transform: translateX(4px); }
+.btn-videos:active { transform: scale(.97); }  /* efeito de clique */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-videos, .btn-videos .material-symbols-outlined { transition: none; }
+}
