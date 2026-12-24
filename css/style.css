@@ -584,3 +584,5 @@ body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
 @media (prefers-reduced-motion: reduce) {
   .curso, .curso__detalhe, .curso__mais .material-symbols-outlined { transition: none; }
 }
+
+.formacao__sub { max-width: none; }
