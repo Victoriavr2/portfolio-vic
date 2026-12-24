@@ -102,14 +102,7 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) fechar(); });
 
   const lista = (typeof VIDEOS !== "undefined" ? VIDEOS : []).filter((v) => v && v.id && v.id !== "SUBSTITUA_PELO_ID");
-  if (!lista.length) {
-    const p = document.createElement("p");
-    p.className = "vazio";
-    p.textContent = "Em breve, novos vídeos por aqui ✦";
-    grade.appendChild(p);
-  } else {
-    lista.forEach((v, i) => grade.appendChild(criarCard(v, i)));
-  }
+  lista.forEach((v, i) => grade.appendChild(criarCard(v, i)));
 })();
 
 // Estrelinhas: surgem quando aparecem na tela
