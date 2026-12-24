@@ -591,3 +591,27 @@ body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
 }
 
 .formacao__sub { max-width: none; }
+
+/* ===== AJUSTES: Experiência ===== */
+
+/* 1. Textos abaixo do título "Experiência" maiores */
+.oliva .linha-tempo { gap: 1.8rem; }
+.oliva .linha-tempo .ano { font-size: 2.5rem; }
+.oliva .linha-tempo .ano small { font-size: 1.2rem; }
+.oliva .linha-tempo strong { font-size: 2.5rem; }
+.oliva .linha-tempo small { font-size: 1.7rem; }
+
+/* 2. Blocos "Desenvolvi" um pouco maiores */
+.tags { gap: .9rem; }
+.tags li {
+  font-size: 1.7rem;
+  padding: .25rem 1.3rem;
+  box-shadow: 4px 4px 0 var(--tinta);
+}
+
+/* 3. Separação entre Experiência e Vídeos */
+.oliva {
+  border-radius: 2rem;       /* antes só as pontas de cima eram arredondadas */
+  margin-bottom: 1.2rem;     /* faixa verde entre os dois blocos */
+}
+.videos { border-radius: 2rem; }
