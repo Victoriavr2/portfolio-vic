@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meus conteúdos</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Caveat:wght@500;700&family=Schoolbell&family=Chewy&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/conteudos.css">
+</head>
+<body class="home">
+
+  <div class="fundo" aria-hidden="true"></div>
+
+  <!-- as duas pastas (no começo ficam no centro, depois vão pro canto) -->
+  <nav class="pastas" id="pastas" aria-label="Pastas de conteúdo">
+    <button class="pasta" data-pasta="design" type="button">
+      <img src="assets/conteudos/pasta.png" alt="">
+      <span class="rotulo">design</span>
+    </button>
+    <button class="pasta" data-pasta="videos" type="button">
+      <img src="assets/conteudos/pasta.png" alt="">
+      <span class="rotulo">vídeos</span>
+    </button>
+  </nav>
+
+  <main class="palco">
+    <section class="tela tela-design" id="tela-design" hidden>
+      <div class="livro-caixa" id="livro-caixa"></div>
+    </section>
+
+    <section class="tela tela-videos" id="tela-videos" hidden>
+      <div class="mural" id="mural"></div>
+    </section>
+  </main>
+
+  <!-- botões de canto (papel rasgado) -->
+  <a class="btn-canto esq" href="index.html">voltar à página inicial</a>
+  <button class="btn-canto dir" id="btn-inicio" type="button">voltar ao início</button>
+
+  <!-- vídeo aberto -->
+  <div class="vmodal" id="vmodal" hidden>
+    <div class="vm-fundo" data-fechar></div>
+    <div class="vm-conteudo">
+      <header class="vm-topo">
+        <span class="vm-titulo" id="vm-titulo"></span>
+        <span class="vm-ano" id="vm-ano"></span>
+      </header>
+      <div class="vm-quadro" id="vm-quadro"></div>
+      <button class="vm-x" id="vm-x" type="button" aria-label="Fechar vídeo">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="vm-mais" id="vm-mais"></div>
+    </div>
+  </div>
+
+  <!-- imagem de design em tela cheia -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img alt="">
+  </div>
+
+  <script src="js/conteudos-dados.js"></script>
+  <script src="js/conteudos.js"></script>
+</body>
+</html>
