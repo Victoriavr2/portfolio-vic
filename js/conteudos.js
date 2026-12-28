@@ -62,8 +62,17 @@
     }
     c.appendChild(q); pg.appendChild(c); return pg;
   }
-  function pôr(container, pagina) { container.innerHTML = ''; container.appendChild(pagina.firstChild ? pagina : pagina); }
-
+  /* encolhe a descrição até caber na página (textos longos) */
+  function ajustarTextos() {
+    if (!livro) return;
+    livro.querySelectorAll('.p-desc').forEach(function (d) {
+      var span = d.firstChild, bh = caixa.clientHeight, max = bh * 0.03, min = bh * 0.016, f = max;
+      d.style.fontSize = f + 'px';
+      while (span.offsetHeight > d.clientHeight - 4 && f > min) { f -= 0.5; d.style.fontSize = f + 'px'; }
+    });
+  }
+  window.addEventListener('resize', ajustarTextos);
+   
   function montarCaderno() {
     atual = 0; aberto = false; virando = false;
     caixa.innerHTML = '';
@@ -99,6 +108,7 @@
     e.style.pointerEvents = 'auto'; d.style.pointerEvents = 'auto';
     pgEsq.appendChild(e); pgDir.appendChild(d);
     marcadores.querySelectorAll('.fita').forEach(function (f, k) { f.classList.toggle('ativa', k === i); });
+   ajustarTextos();
   }
   function abrirCaderno() {
     if (aberto) return; aberto = true;
@@ -120,15 +130,15 @@
     novaD.style.pointerEvents = novaE.style.pointerEvents = 'auto';
     if (prox) { pgDir.innerHTML = ''; pgDir.appendChild(novaD); }
     else { pgEsq.innerHTML = ''; pgEsq.appendChild(novaE); }
-    atual = i;
-    marcadores.querySelectorAll('.fita').forEach(function (f, k) { f.classList.toggle('ativa', k === i); });
+    atual = i; ajustarTextos();
+   marcadores.querySelectorAll('.fita').forEach(function (f, k) { f.classList.toggle('ativa', k === i); });
     var anim = folha.animate(
       [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + (prox ? -180 : 180) + 'deg)' }],
       { duration: 650, easing: 'cubic-bezier(.55,.05,.25,1)', fill: 'forwards' });
     anim.onfinish = function () {
       if (prox) { pgEsq.innerHTML = ''; pgEsq.appendChild(novaE); }
       else { pgDir.innerHTML = ''; pgDir.appendChild(novaD); }
-      folha.remove(); virando = false;
+      ajustarTextos(); folha.remove(); virando = false;
     };
   }
 
