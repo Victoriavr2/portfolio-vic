@@ -577,8 +577,7 @@ body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
 .curso.ativo .curso__mais .material-symbols-outlined { transform: rotate(180deg); }
 
 .formacao__cards.tem-selecao .curso:not(.ativo) {
-  filter: blur(6px);
-  opacity: .45;
+  opacity: .55;
   transform: scale(.98);
 }
 
