@@ -287,3 +287,12 @@ body.video-aberto .btn-canto.esq{z-index:45}
   .det-img{max-width:92vw}
 }
 
+
+/* ---------- botão de música ---------- */
+.btn-som{
+  position:fixed;top:clamp(12px,2vw,30px);right:clamp(14px,2.4vw,34px);z-index:30;
+  width:2.6rem;height:2.6rem;border-radius:50%;background:var(--creme);color:var(--verde);
+  display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.4);transition:transform .2s;
+}
+.btn-som:hover{transform:scale(1.1)}
+.btn-som.mudo{opacity:.75}
