@@ -38,14 +38,14 @@
   var CORES_PINO = ['#e8782a', '#4d7a3a', '#5b9bd5', '#e58fa0', '#e6c34a', '#9b7fd1'];
   var btnGrade = null;
 
-     /* texto da descrição: aceita [texto](https://link), links soltos https://... e quebra de linha (\n) */
+  /* texto da descrição: aceita [texto](https://link), links soltos https://... e quebra de linha (\n) */
   function formatarTexto(t) {
     return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]+)/g, function (m, rotulo, url1, url2) {
       var url = url1 || url2;
       return '<a href="' + url + '" target="_blank" rel="noopener">' + (rotulo || url2) + '</a>';
     }).replace(/\n/g, '<br>');
   }
-   
+
   function capaDe(p) { return p.capa || p.imagens[0]; }
 
   function montarGrade() {
@@ -73,8 +73,8 @@
     var f = el('div', 'folha-cad');
     f.appendChild(el('div', 'espiral'));
     f.appendChild(el('h2', '', esc(p.titulo)));
-     f.appendChild(el('div', 'desc', '<span>' + formatarTexto(p.descricao) + '</span>'));
-     f.appendChild(el('div', 'rodape', '<span>' + esc(p.tipo) + '</span><span>' + esc(p.ano) + '</span>'));
+    f.appendChild(el('div', 'desc', '<span>' + formatarTexto(p.descricao) + '</span>'));
+    f.appendChild(el('div', 'rodape', '<span>' + esc(p.tipo) + '</span><span>' + esc(p.ano) + '</span>'));
     det.appendChild(f);
 
     var wrap = el('div', 'det-img'), k = 0, img = el('img');
@@ -91,8 +91,8 @@
     }
     det.appendChild(wrap); telaDesign.appendChild(det);
 
-     btnGrade = el('button', 'btn-canto dir', 'ver todos os projetos');
-     btnGrade.addEventListener('click', montarGrade);
+    btnGrade = el('button', 'btn-canto dir', 'ver todos os projetos'); btnGrade.type = 'button';
+    btnGrade.addEventListener('click', montarGrade);
     telaDesign.appendChild(btnGrade);
     ajustarTexto();
   }
@@ -142,8 +142,8 @@
     });
   }
 
-  var vm = $('#vmodal'), vmConteudo = $('.vm-conteudo', vm), vmQuadro = $('#vm-quadro'), vmMais = $('#vm-mais');
-  var vidAtual = -1;
+  var vm = $('#vmodal'), vmConteudo = $('.vm-conteudo', vm), vmQuadro = $('#vm-quadro');
+  var vmAnt = $('#vm-ant'), vmProx = $('#vm-prox'), vidAtual = -1;
   function player(v) {
     var h;
     if (v.tipo === 'youtube') h = '<iframe src="https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
@@ -158,24 +158,22 @@
     vmQuadro.innerHTML = '';
     var t = thumbEl(v); t.addEventListener('click', function () { vmQuadro.innerHTML = player(v); });
     var f = el('div', 'filme' + (v.vertical ? ' v' : '')); f.appendChild(t); vmQuadro.appendChild(f);
-    $('#vm-x').style.display = CFG.botaoFechar ? '' : 'none';
-    vmMais.innerHTML = '';
-    if (CFG.maisVideos) {
-      D.videos.forEach(function (o, k) {
-        if (k === i) return;
-        var b = el('button'); b.type = 'button';
-        b.appendChild(thumbEl(o)); b.appendChild(el('small', '', esc(o.titulo)));
-        b.addEventListener('click', function () { abrirVideo(k); });
-        vmMais.appendChild(b);
-      });
-    }
-     vm.hidden = false; body.classList.add('video-aberto');
+    vmAnt.hidden = i === 0;                      // primeiro vídeo: sem seta para a esquerda
+    vmProx.hidden = i === D.videos.length - 1;   // último vídeo: sem seta para a direita
+    vm.hidden = false; body.classList.add('video-aberto');
   }
   function fecharVideo() { vm.hidden = true; body.classList.remove('video-aberto'); vmQuadro.innerHTML = ''; vidAtual = -1; }
   $('#vm-x').addEventListener('click', fecharVideo);
+  $('#vm-todos').addEventListener('click', fecharVideo);
   $('.vm-fundo', vm).addEventListener('click', fecharVideo);
+  vmAnt.addEventListener('click', function () { if (vidAtual > 0) abrirVideo(vidAtual - 1); });
+  vmProx.addEventListener('click', function () { if (vidAtual < D.videos.length - 1) abrirVideo(vidAtual + 1); });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { if (!lb.hidden) fecharLightbox(); else if (!vm.hidden) fecharVideo(); }
+    if (!vm.hidden) {
+      if (e.key === 'ArrowLeft' && vidAtual > 0) abrirVideo(vidAtual - 1);
+      if (e.key === 'ArrowRight' && vidAtual < D.videos.length - 1) abrirVideo(vidAtual + 1);
+    }
   });
 })();
