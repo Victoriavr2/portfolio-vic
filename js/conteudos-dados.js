@@ -47,6 +47,7 @@ window.CONTEUDOS = {
     'assets/designs/techin-9.jpg',
     'assets/designs/techin-10.jpg'
        ], 
+    capa: 'assets/designs/logo techin.jpg',
     fita: '#b9a3d6'
     },
     {
