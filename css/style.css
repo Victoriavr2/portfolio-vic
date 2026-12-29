@@ -670,3 +670,10 @@ body { font-size: clamp(1.5rem, 1.25rem + .5vw, 1.85rem); }
 @media (prefers-reduced-motion: reduce) {
   .btn-videos, .btn-videos .material-symbols-outlined { transition: none; }
 }
+
+/* Ajuste do título da capa só no celular */
+@media (max-width: 600px) {
+  .capa__titulo {
+    translate: 0 60px;
+  }
+}
