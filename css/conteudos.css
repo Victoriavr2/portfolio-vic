@@ -79,14 +79,14 @@ body.home .btn-canto.dir{display:none}
    ============================================================ */
 .tela-design{
   display:flex;justify-content:center;align-items:stretch;
-   padding:clamp(150px,21vh,200px) 4vw clamp(78px,11vh,120px);
+  padding:clamp(150px,21vh,200px) 4vw clamp(78px,11vh,120px);
 }
 
 /* ---- a grade ---- */
 .grade{
   --cel:clamp(28px,2.6vw,40px);
-   position:relative;width:min(68vw,960px);height:100%;
-   border:3px solid rgba(240,236,224,.92);border-radius:3px;
+  position:relative;width:min(68vw,960px);height:100%;
+  border:3px solid rgba(240,236,224,.92);border-radius:3px;
   background:
     linear-gradient(rgba(240,236,224,.85) 2px,transparent 2px) 0 0/var(--cel) var(--cel),
     linear-gradient(90deg,rgba(240,236,224,.85) 2px,transparent 2px) 0 0/var(--cel) var(--cel),
@@ -154,10 +154,8 @@ body.home .btn-canto.dir{display:none}
   flex:1;min-height:0;margin:clamp(.8rem,2vh,1.6rem) 0;display:flex;align-items:center;justify-content:center;
   text-align:center;font-family:var(--fonte-mao);color:#4a7c59;line-height:1.35;overflow:hidden;
 }
-
 .folha-cad .desc a{color:#2f6f9a;font-weight:700;text-decoration:underline;text-underline-offset:.15em;word-break:break-all}
 .folha-cad .desc a:hover{color:#e8782a}
-
 .folha-cad .rodape{display:flex;justify-content:space-between;font-family:var(--fonte-titulo);color:#4a7c59;font-size:clamp(.8rem,1.1vw,1.05rem)}
 
 .det-img{
@@ -236,9 +234,10 @@ body.home .btn-canto.dir{display:none}
 .item-video:hover .thumb .play{background:rgba(0,0,0,.28)}
 .legenda{display:block;margin-top:.7rem;font-family:var(--fonte-mao);font-size:clamp(.95rem,1.4vw,1.25rem);color:var(--creme);text-shadow:0 1px 4px rgba(0,0,0,.6)}
 
-/* ---------- vídeo aberto ---------- */
+/* ---------- vídeo aberto: desfoca o que está atrás ---------- */
 .tela-videos,.pastas{transition:filter .4s ease}
 body.video-aberto .tela-videos,body.video-aberto .pastas{filter:blur(12px) brightness(.75);pointer-events:none}
+
 .vmodal{position:fixed;inset:0;z-index:40;display:grid;place-items:center}
 .vmodal .vm-conteudo{animation:telaEntra .35s ease both}
 .vm-fundo{position:absolute;inset:0;background:rgba(20,26,18,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -253,6 +252,12 @@ body.video-aberto .tela-videos,body.video-aberto .pastas{filter:blur(12px) brigh
 .vm-quadro .thumb,.vm-quadro iframe,.vm-quadro video{width:100%;aspect-ratio:16/9;display:block;border:0;background-color:#000}
 .vm-conteudo.vertical .vm-quadro .thumb,.vm-conteudo.vertical iframe,.vm-conteudo.vertical video{aspect-ratio:9/16}
 .vm-quadro .thumb{cursor:pointer}
+.vm-palco{position:relative}
+.vm-seta{position:absolute;top:50%;width:2.6rem;height:2.6rem;margin-top:-1.3rem;border-radius:50%;background:var(--creme);color:var(--verde);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.4);transition:transform .2s}
+.vm-seta.esq{left:-3.6rem}.vm-seta.dir{right:-3.6rem}
+.vm-seta:hover{transform:scale(1.12)}
+body.video-aberto .btn-canto.esq{z-index:45}
+.vmodal > .btn-canto{z-index:45}
 .vm-x{position:absolute;top:-.4rem;right:-3.4rem;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--creme);color:var(--verde);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.4);transition:transform .2s}
 .vm-x:hover{transform:rotate(90deg)}
 .vm-mais{display:flex;gap:.8rem;overflow-x:auto;padding:.6rem .2rem .3rem;scrollbar-width:thin}
@@ -263,7 +268,17 @@ body.video-aberto .tela-videos,body.video-aberto .pastas{filter:blur(12px) brigh
 .vm-mais .thumb .play .material-symbols-outlined{font-size:1.8rem}
 .vm-mais small{display:block;margin-top:.2rem;font-family:var(--fonte-mao);color:var(--creme);font-size:.8rem;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* vídeo em pé: título e ano no meio, à esquerda do vídeo */
+@media (min-width:821px){
+  .vm-conteudo.vertical .vm-topo{
+    position:absolute;right:calc(100% + 5.4rem);top:50%;transform:translateY(-50%);
+    flex-direction:column;align-items:flex-end;text-align:right;gap:.5rem;
+    width:max-content;max-width:min(24vw,340px);
+  }
+}
 @media (max-width:820px){
+  .vm-seta{top:auto;bottom:-3.6rem;margin-top:0}
+  .vm-seta.esq{left:calc(50% - 3.2rem)}.vm-seta.dir{right:calc(50% - 3.2rem)}
   .vm-x{right:-.2rem;top:-3.2rem}
   .vm-conteudo{width:92vw}
   .btn-canto{max-width:42vw;font-size:.8rem}
