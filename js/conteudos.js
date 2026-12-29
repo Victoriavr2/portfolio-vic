@@ -169,9 +169,9 @@
         vmMais.appendChild(b);
       });
     }
-    vm.hidden = false;
+     vm.hidden = false; body.classList.add('video-aberto');
   }
-  function fecharVideo() { vm.hidden = true; vmQuadro.innerHTML = ''; vidAtual = -1; }
+  function fecharVideo() { vm.hidden = true; body.classList.remove('video-aberto'); vmQuadro.innerHTML = ''; vidAtual = -1; }
   $('#vm-x').addEventListener('click', fecharVideo);
   $('.vm-fundo', vm).addEventListener('click', fecharVideo);
 
