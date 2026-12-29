@@ -57,7 +57,7 @@ window.CONTEUDOS = {
      vertical : true se o vídeo for em pé (9:16)
   */
   videos: [
-    { titulo: 'Título do vídeo 1', ano: '2026', tipo: 'youtube', id: 'dQw4w9WgXcQ' },
+    { titulo: 'Viagem Pernambuco', ano: '2026', tipo: 'youtube', id: 'Swq7hmoUvl8' },
     { titulo: 'Título do vídeo 2', ano: '2026', tipo: 'youtube', id: 'dQw4w9WgXcQ', vertical: true },
     { titulo: 'Título do vídeo 3', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ' },
     { titulo: 'Título do vídeo 4', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ', vertical: true },
