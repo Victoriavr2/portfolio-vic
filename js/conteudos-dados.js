@@ -27,6 +27,7 @@ window.CONTEUDOS = {
       tipo: 'Projeto faculdade',
       ano: '2026',
       imagens: ['assets/designs/safefork-1.jpg'],
+      capa: 'assets/designs/safefork-capa.png',
       fita: '#8fb4d9'
     },
     {
