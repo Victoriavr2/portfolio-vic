@@ -61,7 +61,10 @@ window.CONTEUDOS = {
     { titulo: 'A vista de um binóculo', ano: 'nov 2026', tipo: 'youtube', id: 'vCfeTozkvyI', vertical: true },
     { titulo: 'Curta Metragem - Pontos & Vistas', ano: 'jun 2026', tipo: 'youtube', id: 'eCfJ8cce39A' },
     { titulo: 'Life Lately', ano: 'out 2026', tipo: 'youtube', id: '3GsITQlrviw', vertical: true },
-    { titulo: 'Título do vídeo 5', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ' },
-    { titulo: 'Título do vídeo 6', ano: '2024', tipo: 'youtube', id: 'dQw4w9WgXcQ' }
+    { titulo: 'Christmas Time', ano: 'dez 2026', tipo: 'youtube', id: '1jaaxmX9Vik', vertical: true },
+    { titulo: 'Dia de Curau na casa do avô', ano: 'set 2025', tipo: 'youtube', id: 'KrUjj5Zq4AE', vertical: true },
+    { titulo: 'Mini Vlog Maio', ano: 'mai 2025', tipo: 'youtube', id: 'G5Xwpy0Sydg', vertical: true },
+    { titulo: 'Day by Day', ano: 'ago 2024', tipo: 'youtube', id: 'nfKYXhhZHf4', vertical: true },
+     { titulo: 'Título do vídeo 6', ano: '2024', tipo: 'youtube', id: 'dQw4w9WgXcQ' }
   ]
 };
