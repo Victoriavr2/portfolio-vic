@@ -65,6 +65,5 @@ window.CONTEUDOS = {
     { titulo: 'Dia de Curau na casa do avô', ano: 'set 2025', tipo: 'youtube', id: 'KrUjj5Zq4AE', vertical: true },
     { titulo: 'Mini Vlog Maio', ano: 'mai 2025', tipo: 'youtube', id: 'G5Xwpy0Sydg', vertical: true },
     { titulo: 'Day by Day', ano: 'ago 2024', tipo: 'youtube', id: 'nfKYXhhZHf4', vertical: true },
-     { titulo: 'Título do vídeo 6', ano: '2024', tipo: 'youtube', id: 'dQw4w9WgXcQ' }
   ]
 };
