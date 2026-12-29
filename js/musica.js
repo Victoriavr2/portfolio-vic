@@ -10,7 +10,7 @@
   'use strict';
 
   var CONFIG = {
-    arquivo: 'assets/audio/musica.mp3',   // troque pelo nome da SUA música
+    arquivo: 'assets/musica.mp3',   // troque pelo nome da SUA música
     volume: 0.3                           // 0 = mudo, 1 = máximo (0.2 a 0.4 fica discreto)
   };
 
