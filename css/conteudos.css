@@ -63,7 +63,7 @@ body:not(.home) .pastas{
   position:fixed;bottom:clamp(14px,2.4vw,34px);z-index:20;
   font-family:var(--fonte-slab);color:var(--verde);text-decoration:none;
   font-size:clamp(.6rem,.95vw,.95rem);line-height:1.05;text-align:center;
-   padding:.8em 1.4em;max-width:min(18vw,210px);
+  padding:.8em 1.4em;max-width:min(18vw,210px);
   background:#f4ecd6;
   clip-path:polygon(0 8%,4% 0,9% 7%,15% 1%,22% 8%,30% 0,38% 6%,46% 0,54% 7%,62% 1%,70% 8%,78% 0,86% 6%,93% 0,100% 8%,98% 30%,100% 52%,97% 74%,100% 92%,94% 100%,86% 93%,78% 100%,70% 94%,62% 100%,54% 93%,46% 100%,38% 94%,30% 100%,22% 93%,14% 100%,7% 94%,0 100%,2% 70%,0 48%,3% 26%);
   filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));
@@ -75,110 +75,118 @@ body:not(.home) .pastas{
 body.home .btn-canto.dir{display:none}
 
 /* ============================================================
-   CADERNO (design)
+   DESIGN — grade de ferro com polaroids + folha de caderno
    ============================================================ */
-.tela-design{display:grid;place-items:center}
-.livro-caixa{
-  --bh:min(78vh,60vw);
-  position:relative;height:var(--bh);width:calc(var(--bh)*1.327);
-  margin-top:3vh;
-}
-.livro{
-  position:absolute;inset:0;perspective:2600px;
-  transition:transform .75s var(--ease);
-  filter:drop-shadow(0 18px 28px rgba(0,0,0,.45));
-}
-.livro.fechado{transform:translateX(-25%)}
-.livro-aberto{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .35s ease .15s;pointer-events:none}
-.livro.fechado .livro-aberto{opacity:0;transition:none}
-
-/* meia-página (esq = 0–50%, dir = 50–100%) */
-.pagina{position:absolute;top:0;height:100%;width:50%}
-.pagina.esq{left:0}.pagina.dir{left:50%}
-.livro.fechado .pagina{visibility:hidden}
-.pagina .conteudo{position:absolute;top:8%;bottom:9%;display:flex;flex-direction:column}
-.pagina.esq .conteudo{left:18%;right:6%}
-.pagina.dir .conteudo{left:6%;right:18%}
-
-/* página esquerda: título, descrição, rodapé */
-.p-desc{
-  flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-size:calc(var(--bh)*.03);line-height:1.3;padding:.6em 3% .4em;overflow:hidden;
-}
-.p-desc{
-  flex:1;display:grid;place-items:center;text-align:center;
-  font-size:calc(var(--bh)*.032);line-height:1.35;padding:0 4%;
-}
-.p-rodape{
-  display:flex;justify-content:space-between;
-  font-family:var(--fonte-titulo);color:var(--verde);font-size:calc(var(--bh)*.03);
+.tela-design{
+  display:flex;justify-content:center;align-items:stretch;
+  padding:clamp(150px,21vh,200px) 4vw clamp(90px,13vh,140px);
 }
 
-/* página direita: imagem num quadro creme com fita */
-.p-quadro{
-  position:relative;flex:1;display:grid;place-items:center;
-  background:#fbf6e8;padding:calc(var(--bh)*.025);border-radius:3px;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);transform:rotate(-.6deg);
+/* ---- a grade ---- */
+.grade{
+  --cel:clamp(28px,2.6vw,40px);
+  position:relative;width:min(82vw,1150px);height:100%;
+  border:3px solid rgba(240,236,224,.92);border-radius:3px;
+  background:
+    linear-gradient(rgba(240,236,224,.85) 2px,transparent 2px) 0 0/var(--cel) var(--cel),
+    linear-gradient(90deg,rgba(240,236,224,.85) 2px,transparent 2px) 0 0/var(--cel) var(--cel),
+    rgba(10,14,8,.18);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+  animation:telaEntra .6s ease both;
 }
-.p-quadro img{max-width:100%;max-height:100%;object-fit:contain;display:block;cursor:zoom-in}
-.p-quadro::before,.p-quadro::after{
-  content:"";position:absolute;width:26%;height:calc(var(--bh)*.05);
-  background:rgba(214,196,150,.8);box-shadow:0 1px 2px rgba(0,0,0,.2);
+.grade-fios{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(140px,15.5vw,215px),1fr));
+  gap:clamp(1.6rem,3.2vw,3rem) clamp(.8rem,2vw,2rem);
+  padding:clamp(1.8rem,3vw,2.8rem) clamp(1rem,2.4vw,2.4rem) clamp(1.8rem,3vw,2.6rem);
+  justify-items:center;align-content:start;
 }
-.p-quadro::before{top:calc(var(--bh)*-.022);left:-5%;transform:rotate(-30deg)}
-.p-quadro::after{bottom:calc(var(--bh)*-.022);right:-5%;transform:rotate(-28deg)}
-.p-setas{position:absolute;bottom:calc(var(--bh)*.02);left:50%;transform:translateX(-50%);display:flex;gap:.5rem;align-items:center;
-  background:rgba(251,246,232,.92);border-radius:999px;padding:.1rem .5rem;z-index:2}
-.p-setas button{display:grid;place-items:center;color:var(--verde)}
-.p-setas span{font-size:.9rem}
 
-/* capa (fecha/abre) */
-.capa{
-  position:absolute;left:50%;top:0;width:50%;height:100%;
-  transform-origin:left center;transform-style:preserve-3d;
-  transition:transform .65s var(--ease);cursor:pointer;
+/* ---- polaroid ---- */
+.polaroid{
+  position:relative;display:block;width:clamp(125px,13.5vw,190px);text-align:center;
+  background:#fbfaf5;padding:7% 7% 0;border-radius:2px;
+  box-shadow:0 6px 12px rgba(0,0,0,.4);
+  transform:rotate(var(--rot,0deg));transform-origin:50% 0;   /* balança pendurada no prendedor */
+  transition:transform .28s cubic-bezier(.3,1.4,.5,1),box-shadow .28s ease;
 }
-.capa.aberta{transform:rotateY(-180deg);pointer-events:none}
-.capa.sumiu{visibility:hidden}
-.capa-frente,.capa-verso{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.capa-frente{display:grid;place-items:center}
-.capa-frente img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));transition:transform .3s ease}
-.capa:not(.aberta):hover .capa-frente img{transform:scale(1.025) rotate(-.8deg)}
-.capa-verso{transform:rotateY(180deg);background:#efe6d2;border-radius:6px}
-.dica-capa{
-  position:absolute;left:50%;bottom:-2.6rem;transform:translateX(-50%);white-space:nowrap;
-  font-family:var(--fonte-mao);color:var(--creme);text-shadow:0 1px 4px rgba(0,0,0,.6);
+.polaroid:hover,.polaroid:focus-visible{
+  transform:rotate(0deg) scale(1.12);z-index:3;box-shadow:0 14px 24px rgba(0,0,0,.5);outline:none;
 }
-.livro:not(.fechado) ~ .dica-capa{display:none}
+.polaroid .foto{display:block;width:100%;aspect-ratio:1/1;background:#cfc8b4 center/cover no-repeat}
+.polaroid .nome{
+  display:flex;align-items:center;justify-content:center;min-height:2.9em;padding:.2em .2em .35em;
+  font-family:var(--fonte-mao);font-size:clamp(.85rem,1.25vw,1.15rem);line-height:1.1;color:var(--tinta);
+}
+/* prendedor colorido */
+.pino{
+  position:absolute;top:-.95rem;left:50%;width:.95rem;height:2.1rem;
+  background:var(--pino,#e8782a);border-radius:3px 3px 4px 4px;
+  transform:translateX(-50%) rotate(var(--prot,0deg));
+  box-shadow:0 2px 3px rgba(0,0,0,.4),inset -2px 0 0 rgba(0,0,0,.14),inset 2px 0 0 rgba(255,255,255,.25);
+  pointer-events:none;
+}
+.pino::before{content:"";position:absolute;left:50%;top:44%;width:2px;height:56%;background:rgba(0,0,0,.35);transform:translateX(-50%)}
+.pino::after{content:"";position:absolute;left:50%;top:.28rem;width:.28rem;height:.28rem;border-radius:50%;background:rgba(255,255,255,.5);transform:translateX(-50%)}
 
-/* folha que vira */
-.folha{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;z-index:6;pointer-events:none}
-.folha.prox{left:50%;transform-origin:left center}
-.folha.ant{left:0;transform-origin:right center}
-.folha .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f1e9d8;overflow:hidden}
-.folha .verso{transform:rotateY(180deg)}
-.folha .face .pagina{left:0;width:100%}
-.folha .face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 30%,transparent 80%,rgba(0,0,0,.06));pointer-events:none}
+/* ---- projeto aberto: folha de caderno + imagem ---- */
+.detalhe{
+  display:flex;justify-content:center;align-items:center;gap:clamp(1.2rem,3vw,3.2rem);
+  width:min(92vw,1300px);height:100%;
+}
+.folha-cad{
+  position:relative;flex:0 0 auto;width:min(36vw,520px);height:min(100%,680px);
+  background:#f3f3f1;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;padding:clamp(1.4rem,3vh,2.4rem) clamp(1.2rem,2.2vw,2.2rem) clamp(1rem,2.4vh,1.8rem) clamp(3rem,4.6vw,4.6rem);
+  animation:folhaEntra .55s var(--ease) both;
+}
+@keyframes folhaEntra{from{opacity:0;transform:translateX(-40px) rotate(-2deg)}to{opacity:1;transform:none}}
+.folha-cad .espiral{
+  position:absolute;left:clamp(.7rem,1.3vw,1.3rem);top:5%;bottom:5%;width:1.1rem;
+  background:radial-gradient(circle at center,#4b536b 0 .36rem,transparent .4rem) 0 0/100% 2.4rem repeat-y;
+  opacity:.9;
+}
+.folha-cad h2{
+  font-family:var(--fonte-titulo);color:#4a7c59;text-align:center;font-weight:400;
+  font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.08;overflow-wrap:break-word;
+}
+.folha-cad .desc{
+  flex:1;min-height:0;margin:clamp(.8rem,2vh,1.6rem) 0;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-family:var(--fonte-mao);color:#4a7c59;line-height:1.35;overflow:hidden;
+}
+.folha-cad .rodape{display:flex;justify-content:space-between;font-family:var(--fonte-titulo);color:#4a7c59;font-size:clamp(.8rem,1.1vw,1.05rem)}
 
-/* marcadores (fitas) */
-.marcadores{position:absolute;left:96%;top:9%;display:flex;flex-direction:column;gap:calc(var(--bh)*.018);z-index:7}
-.livro.fechado .marcadores{display:none}
-.fita{
-  position:relative;display:block;text-align:left;
-  min-width:calc(var(--bh)*.2);padding:.42em 1.5em .48em .9em;
-  font-family:var(--fonte-mao);font-size:clamp(.62rem,1.05vw,.95rem);line-height:1.1;color:#2b2b2b;
-  background:var(--cor,#8fb4d9);box-shadow:0 2px 3px rgba(0,0,0,.3);
-  clip-path:polygon(0 0,100% 0,96% 14%,100% 28%,95% 42%,100% 57%,96% 72%,100% 86%,97% 100%,0 100%);
-  transform:translateX(-4px) rotate(var(--rot,0deg));
+.det-img{
+  position:relative;flex:0 1 auto;min-width:0;max-width:min(46vw,760px);max-height:100%;
+  display:flex;align-items:center;justify-content:center;
+  animation:imgEntra .55s var(--ease) .08s both;
+}
+@keyframes imgEntra{from{opacity:0;transform:translateX(40px) rotate(2deg)}to{opacity:1;transform:none}}
+.det-img img{display:block;max-width:100%;max-height:calc(100vh - 330px);width:auto;height:auto;object-fit:contain;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);cursor:zoom-in}
+.det-img .fitinha{position:absolute;width:clamp(60px,6.5vw,100px);height:clamp(22px,2.4vw,34px);background:rgba(224,206,160,.88);
+  box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:2}
+.det-img .fitinha.a{top:-1%;left:-3%;transform:rotate(-38deg)}
+.det-img .fitinha.b{bottom:-1%;right:-3%;transform:rotate(-34deg)}
+.det-setas{position:absolute;bottom:.6rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;align-items:center;z-index:3;
+  background:rgba(251,246,232,.94);border-radius:999px;padding:.15rem .6rem;color:var(--verde);font-family:var(--fonte-mao)}
+.det-setas button{display:grid;place-items:center;color:var(--verde)}
+
+/* botão "ver todos os projetos" (papel rasgado, no centro embaixo) */
+.btn-grade{
+  position:fixed;left:50%;bottom:clamp(14px,2.4vw,34px);transform:translateX(-50%);z-index:20;
+  font-family:var(--fonte-slab);color:var(--verde);font-size:clamp(.6rem,.95vw,.95rem);line-height:1.05;
+  padding:.8em 1.6em;background:#f4ecd6;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));
+  clip-path:polygon(0 8%,4% 0,9% 7%,15% 1%,22% 8%,30% 0,38% 6%,46% 0,54% 7%,62% 1%,70% 8%,78% 0,86% 6%,93% 0,100% 8%,98% 30%,100% 52%,97% 74%,100% 92%,94% 100%,86% 93%,78% 100%,70% 94%,62% 100%,54% 93%,46% 100%,38% 94%,30% 100%,22% 93%,14% 100%,7% 94%,0 100%,2% 70%,0 48%,3% 26%);
   transition:transform .25s ease;
-  max-width:calc(var(--bh)*.32);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.fita:hover{transform:translateX(6px) rotate(0)}
-.fita.ativa{transform:translateX(12px) rotate(0);font-weight:700}
+.btn-grade:hover{transform:translateX(-50%) translateY(-3px)}
 
-/* lightbox */
-.lightbox{position:fixed;inset:0;z-index:50;background:rgba(15,20,12,.88);display:grid;place-items:center;cursor:zoom-out;animation:telaEntra .3s ease both}
-.lightbox img{max-width:92vw;max-height:90vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+/* lightbox (imagem inteira; muito alta = rola) */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(15,20,12,.88);overflow:auto;cursor:zoom-out;animation:telaEntra .3s ease both;
+  display:flex;justify-content:center;align-items:flex-start;padding:3vh 0}
+.lightbox img{max-width:92vw;max-height:94vh;object-fit:contain;margin:auto;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.lightbox img.alta{max-height:none;width:min(92vw,900px)}
 
 /* ============================================================
    VÍDEOS — mural de fitas de filme
@@ -252,6 +260,8 @@ body.home .btn-canto.dir{display:none}
   .vm-x{right:-.2rem;top:-3.2rem}
   .vm-conteudo{width:92vw}
   .btn-canto{max-width:42vw;font-size:.8rem}
-  .livro-caixa{--bh:min(60vh,64vw)}
+  .detalhe{flex-direction:column;overflow-y:auto;justify-content:flex-start}
+  .folha-cad{width:88vw;height:auto;min-height:55vh}
+  .det-img{max-width:92vw}
 }
 
