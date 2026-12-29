@@ -31,7 +31,6 @@
     telaDesign.hidden = true; telaVideos.hidden = true;
   }
   pastaBtns.forEach(function (b) { b.addEventListener('click', function () { abrirPasta(b.dataset.pasta); }); });
-  $('#btn-inicio').addEventListener('click', voltarInicio);
 
   /* ============================================================
      DESIGN: grade de polaroids  →  folha de caderno + imagem
@@ -92,8 +91,8 @@
     }
     det.appendChild(wrap); telaDesign.appendChild(det);
 
-    btnGrade = el('button', 'btn-grade', 'ver todos os projetos'); btnGrade.type = 'button';
-    btnGrade.addEventListener('click', montarGrade);
+     btnGrade = el('button', 'btn-canto dir', 'ver todos os projetos');
+     btnGrade.addEventListener('click', montarGrade);
     telaDesign.appendChild(btnGrade);
     ajustarTexto();
   }
