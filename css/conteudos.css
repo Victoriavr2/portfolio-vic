@@ -85,8 +85,8 @@ body.home .btn-canto.dir{display:none}
 /* ---- a grade ---- */
 .grade{
   --cel:clamp(28px,2.6vw,40px);
-  position:relative;width:min(82vw,1150px);height:100%;
-  border:3px solid rgba(240,236,224,.92);border-radius:3px;
+   position:relative;width:min(68vw,960px);height:100%;
+   border:3px solid rgba(240,236,224,.92);border-radius:3px;
   background:
     linear-gradient(rgba(240,236,224,.85) 2px,transparent 2px) 0 0/var(--cel) var(--cel),
     linear-gradient(90deg,rgba(240,236,224,.85) 2px,transparent 2px) 0 0/var(--cel) var(--cel),
