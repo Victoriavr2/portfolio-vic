@@ -87,5 +87,11 @@ window.CONTEUDOS = {
     { titulo: 'Dia de Curau na casa do avô', ano: 'set 2025', tipo: 'youtube', id: 'KrUjj5Zq4AE', vertical: true },
     { titulo: 'Mini Vlog Maio', ano: 'mai 2025', tipo: 'youtube', id: 'G5Xwpy0Sydg', vertical: true },
     { titulo: 'Day by Day', ano: 'ago 2024', tipo: 'youtube', id: 'nfKYXhhZHf4', vertical: true },
+    { titulo: 'All the good times', ano: 'Jun 2026', tipo: 'youtube', id: 'allthegoodtimes', vertical: true },
+    { titulo: '1, 2, 3 ... WHAT?', ano: 'nov 2025', tipo: 'youtube', id: 'onefiKG5gh8', vertical: true },
+    { titulo: 'Dias comigo', ano: 'jun 2025', tipo: 'youtube', id: 'ynN9BIqrMzY', vertical: true },
+    { titulo: 'Dias na fazenda', ano: 'jul 2024', tipo: 'youtube', id: 'VWC3OGEBNVs', vertical: true },
+    { titulo: 'Recap agosto', ano: 'ago 2025', tipo: 'youtube', id: 'fuvJN6Ef1Ck', vertical: true },
+    { titulo: 'Vlw 2023', ano: 'dez 2023', tipo: 'youtube', id: 'UotYor9L4BM', vertical: true },
   ]
 };
