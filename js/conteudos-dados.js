@@ -23,27 +23,48 @@ window.CONTEUDOS = {
   designs: [
     {
       titulo: 'SafeFork - App Fictício',
-      descricao: 'SafeFork é um projeto que desenvolvi em grupo durante a faculdade, pensado para facilitar a vida de pessoas com alergias alimentares. \n\n Nossa missão foi criar uma plataforma que tornasse a alimentação mais segura e prazerosa para quem convive com restrições alimentares, oferecendo receitas adaptadas e filtradas de forma intuitiva, garantindo bem-estar e inclusão na gastronomia. \n\n   Com o SafeFork, o usuário pode explorar uma infinidade de receitas seguras, adaptadas às suas necessidades específicas, e viver uma experiência gastronômica completa. Tudo de forma simples e intuitiva, para que qualquer pessoa possa saborear suas refeições com confiança, sem preocupações. \n\n 🔗 Confira o protótipo completo no Figma: [safefork-pwa-1.vercel.app](https://safefork-pwa-1.vercel.app) ',
+      descricao: 'SafeFork é um projeto que desenvolvi em grupo durante a faculdade, pensado para facilitar a vida de pessoas com alergias alimentares. \n\n Nossa missão foi criar uma plataforma que tornasse a alimentação mais segura e prazerosa para quem convive com restrições alimentares, oferecendo receitas adaptadas e filtradas de forma intuitiva, garantindo bem-estar e inclusão na gastronomia. \n\n   Com o SafeFork, o usuário pode explorar uma infinidade de receitas seguras, adaptadas às suas necessidades específicas, e viver uma experiência gastronômica completa. Tudo de forma simples e intuitiva, para que qualquer pessoa possa saborear suas refeições com confiança, sem preocupações. \n\n 🔗 Confira o protótipo completo: [safefork-pwa-1.vercel.app](https://safefork-pwa-1.vercel.app) ',
       tipo: 'Projeto faculdade',
       ano: '2026',
       imagens: ['assets/designs/safefork-1.jpg'],
-      capa: 'assets/designs/safefork-capa.png',
+      capa: 'assets/designs/safefork-capa.jpg',
       fita: '#8fb4d9'
     },
     {
-      titulo: 'Projeto 2',
-      descricao: 'Descrição do segundo projeto.',
+      titulo: 'MIV - TECHIN',
+      descricao: 'Manual de Identidade Visual da plataforma Techin. Plataforma pública e interativa desenvolvida como um projeto extensionista pelos alunos de Design de Mídias Digitais da FATEC Carapicuíba.',
       tipo: 'Projeto faculdade',
       ano: '2026',
-      imagens: ['assets/designs/projeto-2.jpg'],
-      fita: '#b9a3d6'
+      imagens: [
+    'assets/designs/techin-1.jpg',
+    'assets/designs/techin-2.jpg',
+    'assets/designs/techin-3.jpg',
+    'assets/designs/techin-4.jpg',
+    'assets/designs/techin-5.jpg',
+    'assets/designs/techin-6.jpg',
+    'assets/designs/techin-7.jpg',
+    'assets/designs/techin-8.jpg',
+    'assets/designs/techin-9.jpg',
+    'assets/designs/techin-10.jpg'
+       ], 
+    fita: '#b9a3d6'
     },
     {
-      titulo: 'Projeto 3',
-      descricao: 'Descrição do terceiro projeto.',
-      tipo: 'Projeto pessoal',
+      titulo: 'Site Tripé',
+      descricao: 'Site de uma empresa fictícia de fotografia. 🔗 Confira o site completo: [tripestudio.vercel.app](https://tripestudio.vercel.app)',
+      tipo: 'Projeto faculdade',
       ano: '2025',
-      imagens: ['assets/designs/projeto-3.jpg'],
+      imagens: ['assets/designs/capasite-tripe.jpg'],
+      capa: 'assets/designs/logo tripe.jpg',
+      fita: '#e7b3b8'
+    },
+    {
+      titulo: 'Site Jéssica Quintão',
+      descricao: 'Site para uma empresa de fotografia. 🔗 Confira o site completo: [site-fotografa.vercel.app](https://site-fotografa.vercel.app)',
+      tipo: 'Projeto faculdade/pessoal',
+      ano: '2025',
+      imagens: ['assets/designs/capa-jeh.jpg'],
+      capa: 'assets/designs/logo jeh.jpg',
       fita: '#e7b3b8'
     }
   ],
