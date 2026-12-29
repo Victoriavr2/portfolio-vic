@@ -79,7 +79,7 @@ body.home .btn-canto.dir{display:none}
    ============================================================ */
 .tela-design{
   display:flex;justify-content:center;align-items:stretch;
-  padding:clamp(150px,21vh,200px) 4vw clamp(90px,13vh,140px);
+   padding:clamp(150px,21vh,200px) 4vw clamp(78px,11vh,120px);
 }
 
 /* ---- a grade ---- */
