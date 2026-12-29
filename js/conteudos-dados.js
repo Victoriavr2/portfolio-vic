@@ -59,7 +59,7 @@ window.CONTEUDOS = {
   videos: [
     { titulo: 'Viagem Pernambuco', ano: 'jul 2026', tipo: 'youtube', id: 'Swq7hmoUvl8' },
     { titulo: 'A vista de um binóculo', ano: 'nov 2026', tipo: 'youtube', id: 'vCfeTozkvyI', vertical: true },
-    { titulo: 'Título do vídeo 3', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ' },
+    { titulo: 'Curta Metragem - Pontos & Vistas', ano: 'jun 2026', tipo: 'youtube', id: 'eCfJ8cce39A' },
     { titulo: 'Life Lately', ano: 'out 2026', tipo: 'youtube', id: '3GsITQlrviw', vertical: true },
     { titulo: 'Título do vídeo 5', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ' },
     { titulo: 'Título do vídeo 6', ano: '2024', tipo: 'youtube', id: 'dQw4w9WgXcQ' }
