@@ -57,10 +57,10 @@ window.CONTEUDOS = {
      vertical : true se o vídeo for em pé (9:16)
   */
   videos: [
-    { titulo: 'Viagem Pernambuco', ano: '2026', tipo: 'youtube', id: 'Swq7hmoUvl8' },
-    { titulo: 'Título do vídeo 2', ano: '2026', tipo: 'youtube', id: 'dQw4w9WgXcQ', vertical: true },
+    { titulo: 'Viagem Pernambuco', ano: 'jul 2026', tipo: 'youtube', id: 'Swq7hmoUvl8' },
+    { titulo: 'A vista de um binóculo', ano: 'nov 2026', tipo: 'youtube', id: 'vCfeTozkvyI', vertical: true },
     { titulo: 'Título do vídeo 3', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ' },
-    { titulo: 'Título do vídeo 4', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ', vertical: true },
+    { titulo: 'Life Lately', ano: 'out 2026', tipo: 'youtube', id: '3GsITQlrviw', vertical: true },
     { titulo: 'Título do vídeo 5', ano: '2025', tipo: 'youtube', id: 'dQw4w9WgXcQ' },
     { titulo: 'Título do vídeo 6', ano: '2024', tipo: 'youtube', id: 'dQw4w9WgXcQ' }
   ]
